@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+research_mind.db
+.git
+.gitignore
+*.md

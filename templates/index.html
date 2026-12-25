@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResearchMind · AI Research Agent</title>
+<meta name="csrf-token" content="{{ csrf_token }}">
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="brand-mark"><div class="logo">🔬</div><div class="name">Research<span>Mind</span></div></div>
+    <div class="side-heading">Workspace</div>
+    <nav class="side-nav" aria-label="Workspace navigation">
+      <a class="sidebar-link active" href="#research-home"><span>⌂</span> Research desk</a>
+      <a class="sidebar-link" href="#history-list"><span>◷</span> Saved research</a>
+    </nav>
+
+    <div class="user-card">
+      <div class="user-avatar" id="user-initials">{{ user.username[:2] | upper }}</div>
+      <div>
+        <div class="user-name">{{ user.username }}</div>
+        <div class="user-email">{{ user.email }}</div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-chip"><div class="val" id="stat-runs">{{ history|length }}</div><div class="lbl">Runs</div></div>
+      <div class="stat-chip"><div class="val" id="stat-avg">—</div><div class="lbl">Avg score</div></div>
+      <div class="stat-chip"><div class="val" id="stat-strong">—</div><div class="lbl">Strong reports</div></div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="btn btn-block theme-toggle" type="button" aria-label="Switch to dark theme"></button>
+      <button class="btn btn-block" id="logout-btn">Log out</button>
+    </div>
+    <div class="tracing-note">{{ '🟢 LangSmith tracing enabled' if tracing_on else '⚪ LangSmith tracing off' }}</div>
+
+    <button class="btn btn-block" id="new-research-btn" style="margin-top: 0.8rem;">＋ New Research</button>
+    <div class="side-heading" id="history-heading">Recent research</div>
+
+    <input type="text" class="history-filter" id="history-filter" placeholder="🔎 Filter by topic…" style="display:none;">
+    <button class="btn btn-block" id="clear-history-btn" style="margin-bottom:0.6rem; display:none;">🗑 Clear my history</button>
+
+    <div class="history-list" id="history-list">
+      <div class="history-empty" id="history-empty">No past runs yet — your first one will show up here.</div>
+    </div>
+  </aside>
+
+  <!-- ── Main ────────────────────────────────────────────────────────── -->
+  <main class="main" id="research-home">
+
+    <div id="hero-full" class="hero">
+      <div class="hero-eyebrow"><span class="dot"></span> AI research workspace</div>
+      <h1>Research<span>Mind</span></h1>
+      <p class="hero-sub">
+        From a question to a sourced first draft. Choose a research format, set your source focus,
+        and let ResearchMind organize the evidence.
+      </p>
+    </div>
+    <div id="hero-compact" class="hero-compact hidden">
+      <h2>Research<span>Mind</span></h2>
+      <p>Run another topic, or review the pipeline below.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="run-layout">
+      <div id="col-input">
+        <div class="glass hud input-card">
+          <div class="field">
+            <label class="field-label">Research Topic</label>
+            <input type="text" id="topic-input" maxlength="500" placeholder="e.g. Quantum computing breakthroughs in 2025">
+            <div class="input-hint"><span>Be specific for more focused results</span><span id="topic-counter">0 / 500</span></div>
+          </div>
+          <div class="research-options">
+            <div class="field">
+              <label class="field-label" for="report-format">Report format</label>
+              <select id="report-format">
+                {% for key, details in research_formats.items() %}
+                <option value="{{ key }}">{{ details[0] }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="source-focus">Prioritize sources</label>
+              <select id="source-focus">
+                {% for key, label in source_focus_labels.items() %}
+                <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="run-btn">⚡ Run Research Pipeline</button>
+        </div>
+
+        <div class="feature-row" id="feature-row">
+          <div class="feature-card"><div class="icon">🔍</div><div class="title">Search &amp; scrape</div><div class="desc">Two targeted queries, then parallel reads of the top sources — HTML and PDF alike.</div></div>
+          <div class="feature-card"><div class="icon">✍️</div><div class="title">Write &amp; verify</div><div class="desc">A structured draft is fact-checked against the source material before scoring.</div></div>
+          <div class="feature-card"><div class="icon">🧐</div><div class="title">Critique &amp; revise</div><div class="desc">A critic scores the draft; below threshold, it's sent back for a sharper revision.</div></div>
+        </div>
+
+        <section class="run-overview hidden" id="run-overview" aria-live="polite">
+          <div class="run-overview-heading">
+            <div>
+              <span class="overview-eyebrow">LIVE RESEARCH SNAPSHOT</span>
+              <h2 id="overview-topic">Preparing your research</h2>
+            </div>
+            <span class="overview-status" id="overview-status"><span class="overview-pulse"></span> IN PROGRESS</span>
+          </div>
+          <p class="overview-copy" id="overview-copy">Finding relevant sources for your topic.</p>
+          <div class="overview-stats">
+            <div class="overview-stat"><strong id="overview-source-count">0</strong><span>Sources found</span></div>
+            <div class="overview-stat"><strong id="overview-read-count">0</strong><span>Pages read</span></div>
+            <div class="overview-stat"><strong id="overview-revision-count">0</strong><span>Revisions</span></div>
+          </div>
+          <div class="overview-activity"><span class="activity-dot"></span><span id="overview-activity-text">Searching the web</span></div>
+          <div class="overview-tags">
+            <span id="overview-format">Research overview</span>
+            <span id="overview-focus">Balanced sources</span>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <div class="section-heading">Pipeline</div>
+        <div id="progress-track-wrap">
+          <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%;"></div></div>
+          <div class="progress-caption" id="progress-caption">0 / {{ step_meta|length }} steps complete</div>
+          <div class="run-meta"><span id="run-stage">Ready when you are</span><span id="run-elapsed">00:00</span></div>
+        </div>
+        <div id="pipeline-steps">
+          {% for step in step_meta %}
+          <div class="step-card" id="step-{{ step.key }}" data-key="{{ step.key }}">
+            <div class="step-icon">{{ step.icon }}</div>
+            <div class="step-body">
+              <div class="step-top">
+                <span class="step-num">{{ step.num }}</span>
+                <span class="step-title">{{ step.title }}</span>
+                <span class="step-status status-waiting" id="status-{{ step.key }}">WAITING</span>
+              </div>
+              <div class="step-desc" id="desc-{{ step.key }}">{{ step.desc }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <section class="ideas-section" id="ideas-section">
+      <div class="ideas-heading">
+        <div>
+          <div class="section-heading">A little inspiration</div>
+          <h2>Explore a research direction</h2>
+          <p>Pick a starting point and ResearchMind will build a sourced first draft.</p>
+        </div>
+        <span class="ideas-mark" aria-hidden="true">✦</span>
+      </div>
+      <div class="ideas-grid">
+        <button class="idea-card example-btn" data-example="How generative AI is changing education: benefits, risks, and recent evidence">
+          <span class="idea-icon idea-blue">✦</span>
+          <span class="idea-copy"><strong>AI &amp; education</strong><small>Explore opportunities, evidence, and risks</small></span>
+          <span class="idea-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="idea-card example-btn" data-example="Recent advances in CRISPR gene editing and their medical applications">
+          <span class="idea-icon idea-violet">⌬</span>
+          <span class="idea-copy"><strong>Biotechnology</strong><small>Review breakthroughs and applications</small></span>
+          <span class="idea-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="idea-card example-btn" data-example="The current state of renewable energy storage and grid-scale batteries">
+          <span class="idea-icon idea-green">↗</span>
+          <span class="idea-copy"><strong>Clean energy</strong><small>Compare technologies and progress</small></span>
+          <span class="idea-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="idea-card example-btn" data-example="How small businesses are using AI tools: market trends, benefits, and challenges">
+          <span class="idea-icon idea-amber">◷</span>
+          <span class="idea-copy"><strong>Business &amp; markets</strong><small>Find trends and practical insights</small></span>
+          <span class="idea-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Results ───────────────────────────────────────────────────── -->
+    <div id="results-section" class="hidden">
+      <div class="divider"></div>
+      <div class="section-heading">Results</div>
+
+      <div class="score-hero hidden" id="score-hero">
+        <div class="score-ring" id="score-ring"><span id="score-value">—</span></div>
+        <div>
+          <div class="score-caption" id="score-caption">Critic score —/10</div>
+          <div class="score-sub" id="score-sub"></div>
+        </div>
+      </div>
+
+      <div class="revision-track" id="revision-track"></div>
+
+      <div class="segmented-nav" id="result-tabs">
+        <button class="btn btn-primary" data-tab="report">📝 Report</button>
+        <button class="btn" data-tab="sources">🔗 Sources</button>
+        <button class="btn" data-tab="facts">✅ Fact-check</button>
+        <button class="btn" data-tab="critique">🧐 Critique</button>
+      </div>
+
+      <div id="tab-report">
+        <div class="glass report-panel">
+          <div class="result-content" id="report-content"></div>
+        </div>
+        <div class="download-row">
+          <button class="btn" id="dl-md">⬇ Markdown (.md)</button>
+          <button class="btn" id="dl-pdf">⬇ PDF (.pdf)</button>
+          <button class="btn" id="dl-docx">⬇ Word (.docx)</button>
+        </div>
+      </div>
+
+      <div id="tab-sources" class="hidden">
+        <div class="source-summary" id="source-summary"></div>
+        <div class="source-grid" id="source-grid"></div>
+      </div>
+
+      <div id="tab-facts" class="hidden">
+        <div class="glass hud report-panel result-content" id="facts-content"></div>
+      </div>
+
+      <div id="tab-critique" class="hidden">
+        <div class="glass hud report-panel result-content" id="critique-content"></div>
+      </div>
+    </div>
+
+    <div class="notice">ResearchMind · Powered by LangChain, LangGraph, Groq, Tavily &amp; Flask</div>
+  </main>
+</div>
+
+<div class="toast-stack" id="toast-stack"></div>
+
+<script type="application/json" id="researchmind-data">
+{{ {
+  "stepMeta": step_meta,
+  "history": history,
+  "maxRevisions": max_revisions,
+  "passScore": pass_score
+} | tojson }}
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+# Web UI
+flask>=3.0,<4.0
+gunicorn>=23.0,<24.0
+
+# LangChain / LCEL (Runnables)
+langchain>=1.0,<2.0
+langchain-core>=1.0,<2.0
+langchain-community>=0.4,<1.0
+
+# Multi-agent orchestration and prebuilt ReAct agents
+langgraph>=1.0,<2.0
+
+# Groq LLM integration
+langchain-groq>=1.0,<2.0
+groq>=0.30,<1.0
+
+# Tavily search integration
+langchain-tavily>=0.2,<1.0
+tavily-python>=0.7,<1.0
+
+# BeautifulSoup web-scraping tool
+beautifulsoup4>=4.13,<5.0
+lxml>=5.0,<7.0
+html5lib>=1.1,<2.0
+requests>=2.32,<3.0
+httpx>=0.28,<1.0
+
+# PDF reading (scraped sources) + PDF/DOCX report export
+pdfplumber>=0.11,<1.0
+fpdf2>=2.8,<3.0
+python-docx>=1.1,<2.0
+
+# Auth (per-user login) + persistent history storage
+bcrypt>=4.1,<5.0
+# sqlite3 is part of the Python standard library — no package needed
+
+# Configuration and data validation
+python-dotenv>=1.0,<2.0
+pydantic>=2.10,<3.0
+pydantic-settings>=2.7,<3.0
+
+# Reliability, serialization, and terminal output
+tenacity>=9.0,<10.0
+orjson>=3.10,<4.0
+rich>=13.9,<15.0
+
+# Observability / tracing
+langsmith>=0.4,<1.0
+
+# Testing and code quality
+pytest>=8.0,<9.0
+pytest-asyncio>=0.25,<2.0
+ruff>=0.9,<1.0

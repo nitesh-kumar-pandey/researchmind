@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResearchMind · Sign in</title>
+<meta name="csrf-token" content="{{ csrf_token }}">
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-toolbar">
+      <button class="btn theme-toggle" type="button" aria-label="Switch to dark theme"></button>
+    </div>
+
+    <div class="glass auth-card">
+      <div class="auth-wrap">
+        <div class="auth-brand">
+          <div class="logo-lg">🔬</div>
+          <h2>Research<span>Mind</span></h2>
+          <p>Specialized agents search, scrape, write, fact-check, and critique —
+          with an automatic revision loop — to produce a polished, cited research report.</p>
+          <div class="auth-feature"><span class="tick">◆</span> Multi-agent LangGraph pipeline</div>
+          <div class="auth-feature"><span class="tick">◆</span> Live fact-checking &amp; critic revisions</div>
+          <div class="auth-feature"><span class="tick">◆</span> Private, per-account saved history</div>
+          <div class="auth-feature"><span class="tick">◆</span> Export to Markdown, PDF, or Word</div>
+        </div>
+
+        <div class="auth-form-side">
+          <div class="segmented-nav">
+            <button class="btn btn-primary" id="tab-login" type="button">Log In</button>
+            <button class="btn" id="tab-signup" type="button">Sign Up</button>
+          </div>
+
+          <div id="form-error" class="form-error hidden"></div>
+
+          <form id="login-form">
+            <div class="field">
+              <label class="field-label">Email</label>
+              <input type="email" id="login-email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label class="field-label">Password</label>
+              <input type="password" id="login-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Continue →</button>
+          </form>
+
+          <form id="signup-form" class="hidden">
+            <div class="field">
+              <label class="field-label">Your name</label>
+              <input type="text" id="signup-username" placeholder="Ada Lovelace" required>
+            </div>
+            <div class="field">
+              <label class="field-label">Email</label>
+              <input type="email" id="signup-email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label class="field-label">Choose a password</label>
+              <input type="password" id="signup-password" required>
+            </div>
+            <div class="field">
+              <label class="field-label">Confirm password</label>
+              <input type="password" id="signup-password2" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Continue →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">Passwords are stored as bcrypt hashes — never in plain text.</div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

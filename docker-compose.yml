@@ -1,0 +1,12 @@
+services:
+  research-mind:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    volumes:
+      - research_data:/data
+
+volumes:
+  research_data:
