@@ -17,7 +17,7 @@ import re
 import sqlite3
 import threading
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import bcrypt
 
@@ -125,7 +125,7 @@ def create_user(username: str, email: str, password: str) -> dict:
 
         cursor = conn.execute(
             "INSERT INTO users (username, email, password_hash, created_at) VALUES (?, ?, ?, ?)",
-            (username, email, _hash_password(password), datetime.now(timezone.utc).isoformat()),
+            (username, email, _hash_password(password), datetime.now(UTC).isoformat()),
         )
         logger.info("Created new user: %s <%s>", username, email)
         return {"id": cursor.lastrowid, "username": username, "email": email}
@@ -157,7 +157,7 @@ def save_history_entry(user_id: int, topic: str, score, revisions: int, state: d
                 topic,
                 score,
                 revisions,
-                datetime.now(timezone.utc).isoformat(),
+                datetime.now(UTC).isoformat(),
                 json.dumps(state),
             ),
         )
