@@ -1,19 +1,31 @@
-# ResearchMind
+<p align="center">
+  <img src="static/researchmind-logo.png" alt="ResearchMind logo" width="180">
+</p>
 
-[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask)](https://flask.palletsprojects.com/)
-[![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-7C5CFF)](https://langchain-ai.github.io/langgraph/)
-[![Groq](https://img.shields.io/badge/Groq-LLM-F55036)](https://groq.com/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![License](https://img.shields.io/badge/License-Not%20Declared-lightgrey)](#license)
+<h1 align="center">ResearchMind</h1>
 
-**From a research question to a structured, evidence-aware report—with the work visible along the way.**
+<p align="center"><strong>Research with sources, review, and a clear trail from question to report.</strong></p>
 
-ResearchMind is a full-stack AI research assistant built with Flask, LangGraph, Groq, Tavily, and SQLite. It discovers sources, gathers available page text, drafts a report, checks claims against retrieved material, and asks a critic to review the draft before delivering the result.
+<p align="center">
+  <a href="https://github.com/nitesh-kumar-pandey/researchmind/actions/workflows/ci.yml"><img src="https://github.com/nitesh-kumar-pandey/researchmind/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status"></a>
+  <a href="https://github.com/nitesh-kumar-pandey/researchmind/blob/master/LICENSE"><img src="https://img.shields.io/github/license/nitesh-kumar-pandey/researchmind" alt="MIT License"></a>
+  <a href="https://github.com/nitesh-kumar-pandey/researchmind/releases"><img src="https://img.shields.io/github/v/release/nitesh-kumar-pandey/researchmind?display_name=tag" alt="Latest release"></a>
+  <a href="https://github.com/nitesh-kumar-pandey/researchmind/stargazers"><img src="https://img.shields.io/github/stars/nitesh-kumar-pandey/researchmind" alt="GitHub stars"></a>
+</p>
 
-Unlike a one-shot prompt, ResearchMind makes the research workflow inspectable: follow pipeline progress, open source cards and previews, review the fact-check and critique, then export or revisit the report.
+<p align="center">Flask · LangGraph · Groq · Tavily · SQLite</p>
+
+---
+
+**ResearchMind** turns a research question into a structured, evidence-aware report. It searches the web, gathers available page text, drafts a report, checks claims against retrieved material, and asks a critic to review the draft.
+
+Unlike a one-shot prompt, ResearchMind makes the workflow inspectable: follow progress, open source cards and previews, review the fact-check and critique, then export or revisit the report.
 
 > ResearchMind helps with research and first drafts; it does not replace source verification or expert judgment.
+
+## Demo
+
+Screenshots are not included yet. Add genuine screenshots or a short GIF of the dashboard and completed report here when ready.
 
 ## Why ResearchMind?
 
@@ -92,7 +104,7 @@ ResearchMind is most useful when you want a **starting report with visible sourc
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/researchmind.git
+git clone https://github.com/nitesh-kumar-pandey/researchmind.git
 cd researchmind
 
 python -m venv .venv
@@ -201,6 +213,8 @@ Flask UI ── SSE progress ── LangGraph workflow
 
 ## Testing
 
+GitHub Actions runs the test suite, Ruff, and Python compilation checks on Python 3.12 for pushes and pull requests targeting `master` or `main`.
+
 ```bash
 pytest -q
 ruff check .
@@ -220,20 +234,28 @@ Tests cover authentication and history isolation, exports, graph routing, source
 
 Please report security vulnerabilities privately rather than opening a public issue.
 
+## Contributing and releases
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for development checks, pull request guidance, a release-notes template, and the manual release process.
+
+The repository currently has no published release or version tags. **Recommended first development release: `v0.1.0`**. Releases follow `MAJOR.MINOR.PATCH`; the changelog uses [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). No release is created automatically. Review the changelog, approve the release, then create the tag and publish the release manually through GitHub.
+
 ## Roadmap
 
-- Add source publication dates and richer citation metadata.
-- Build evaluation datasets to measure factual grounding and source quality.
-- Add cancellable runs and a background job queue for larger deployments.
-- Offer PostgreSQL and Redis options for multi-instance hosting.
-- Add OAuth and account recovery.
+- Source publication dates and richer citation metadata.
+- Evaluation datasets for factual grounding and source quality.
+- Cancellable runs and a background job queue for larger deployments.
+- PostgreSQL and Redis options for multi-instance hosting.
+- OAuth and account recovery.
 
-Contributions, bug reports, and thoughtful feature requests are welcome. Focused pull requests with tests and screenshots for UI changes are especially helpful.
+These are planned improvements, not features currently shipped.
 
 ## License
 
-No license is currently declared. Add a license (for example, MIT or Apache-2.0) before redistributing or accepting external contributions under defined terms.
+ResearchMind's original code is licensed under the [MIT License](LICENSE).
+
+Third-party packages retain their own licenses. The installed `fpdf2` package metadata identifies LGPL-3.0-only; the installed `tavily-python` and `pdfplumber` metadata did not declare a license. Review upstream license files and distribution obligations for these dependencies before redistributing packaged builds. This is a metadata check, not a legal compatibility determination or legal advice.
 
 ---
 
-If ResearchMind looks useful, try it with a research topic, share what worked (or what didn’t), and consider giving the repository a ⭐. Stars help other builders discover the project.
+If ResearchMind is useful to you, try it with a research topic, share what worked (or what didn’t), and consider starring the repository. Stars help other builders discover the project.
