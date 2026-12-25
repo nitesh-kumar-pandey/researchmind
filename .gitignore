@@ -1,10 +1,25 @@
+# Local secrets and environment overrides
 .env
+.env.*
+!.env.example
+
+# Virtual environments and Python-generated files
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+
+# Local databases and test coverage
 *.db
+*.sqlite
+*.sqlite3
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Build artifacts
 dist/
 build/
 *.egg-info/

@@ -1,7 +1,13 @@
 __pycache__/
 *.pyc
-.env
-research_mind.db
-.git
+.env*
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+.pytest_cache/
+.ruff_cache/
+tests/
+.git/
 .gitignore
 *.md
